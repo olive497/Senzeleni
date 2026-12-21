@@ -1,4 +1,5 @@
-# e-Voting
+# Senzeleni
+
 
 # Halo: Democracy Land E-Voting Prototype
 
