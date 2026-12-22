@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import VoterPortal from './VoterPortal';
+import AnalystDashboard from './AnalystDashboard';
 
 export default function App() {
   const [view, setView] = useState('voter');
@@ -22,7 +23,7 @@ export default function App() {
         </button>
       </nav>
 
-      {view === 'voter' ? <VoterPortal /> : <p>Analyst dashboard coming next.</p>}
+      {view === 'voter' ? <VoterPortal /> : <AnalystDashboard />}
     </div>
   );
 }
