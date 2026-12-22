@@ -2,12 +2,22 @@
 
 Senzeleni is a prototype e-voting application with a React voter portal, an Express API, a SQLite database, and an analyst dashboard for viewing overall and province-level results.
 
+# Delievarable
+
+Proposal (Presentation)- https://docs.google.com/presentation/d/1qlgJcgQMAMbzON2anWPnENqYdpq2VgXe/edit?usp=sharing&ouid=109126131638599392029&rtpof=true&sd=true 
+
 ## Technology
 
 - **Frontend:** React and Vite
 - **Backend:** Node.js and Express
 - **Database:** SQLite via `better-sqlite3`
 - **Analyst authentication:** Password hashing and JWT
+
+# Software Requirements Document
+https://docs.google.com/document/d/1lsRO5klbicObIcFovVLixNqnFBlrRT7z/edit?usp=sharing&ouid=109126131638599392029&rtpof=true&sd=true 
+
+# Architectural Diagram
+https://drive.google.com/file/d/1Ls5D4FWXx5_bZO66z9T_jU58c9mRO_yK/view?usp=sharing 
 
 ## Requirements
 
