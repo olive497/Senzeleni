@@ -8,6 +8,14 @@ const PARTIES = [
   { name: 'Gold', color: '#d4a017' },
   { name: 'Green', color: '#2e9e4f' },
 ];
+const VOICE = { en: 'en-ZA', zu: 'zu-ZA', af: 'af-ZA' };
+
+function speak(text, lang) {
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = VOICE[lang];
+  window.speechSynthesis.speak(utterance);
+}
 
 async function post(path, body) {
   try {
@@ -22,12 +30,7 @@ async function post(path, body) {
   }
 }
 
-function speak(text) {
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
-}
-
-export default function VoterPortal() {
+export default function VoterPortal({ t, lang }) {
   const [terminalProvince, setTerminalProvince] = useState(PROVINCES[0]);
   const [step, setStep] = useState('id');
   const [id, setId] = useState('');
@@ -65,7 +68,7 @@ export default function VoterPortal() {
   return (
     <div>
       <div className="card">
-        <label>Terminal location</label>
+        <label>{t.terminal}</label>
         <select
           value={terminalProvince}
           onChange={(e) => setTerminalProvince(e.target.value)}
@@ -79,28 +82,23 @@ export default function VoterPortal() {
 
       {step === 'id' && (
         <div className="card">
-          <h2>Enter your ID number</h2>
+          <h2>{t.enterId}</h2>
           <input
             value={id}
             onChange={(e) => setId(e.target.value)}
-            placeholder="ID number"
+            placeholder={t.idPlaceholder}
           />
-          <button className="active" onClick={checkId}>Continue</button>
+          <button className="active" onClick={checkId}>{t.continue}</button>
         </div>
       )}
 
       {step === 'vote' && (
         <div className="card">
-          <h2>Voting in {voterProvince}</h2>
-          <p>You are registered in {voterProvince}. Choose one party.</p>
-          <button
-  onClick={() =>
-    speak(`You are voting in ${voterProvince}. The parties are Red, Blue, Gold and Green.`)
-  }
->
-  Read aloud
-</button>
-
+          <h2>{t.votingIn} {voterProvince}</h2>
+          <p>{t.registeredIn} {voterProvince}. {t.choose}</p>
+          <button onClick={() => speak(t.speech.replace('{p}', voterProvince), lang)}>
+            {t.read}
+          </button>
           <div className="parties">
             {PARTIES.map((p) => (
               <button
@@ -118,9 +116,9 @@ export default function VoterPortal() {
 
       {step === 'done' && (
         <div className="card">
-          <h2>Thank you</h2>
-          <p>Your vote has been recorded.</p>
-          <button className="active" onClick={nextVoter}>Next voter</button>
+          <h2>{t.thanks}</h2>
+          <p>{t.recorded}</p>
+          <button className="active" onClick={nextVoter}>{t.next}</button>
         </div>
       )}
 
