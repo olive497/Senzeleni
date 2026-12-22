@@ -123,3 +123,22 @@ select {
   color: #666;
   font-size: 14px;
 }
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 4px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+body.big { font-size: 24px; }
+body.big button, body.big input, body.big select { font-size: 24px; }
+body.big .party { font-size: 30px; }
+
+body.contrast { background: #000; color: #fff; }
+body.contrast .card { background: #000; border: 2px solid #fff; color: #fff; }
+body.contrast button { background: #ffe600; color: #000; border: 2px solid #fff; }
+body.contrast button.active { background: #fff; color: #000; }
+body.contrast input, body.contrast select { background: #000; color: #fff; border: 2px solid #fff; }
+body.contrast .party { color: #fff; border: 3px solid #fff; }
+body.contrast .stat span, body.contrast .note { color: #ccc; }

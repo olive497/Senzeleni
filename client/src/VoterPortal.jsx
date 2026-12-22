@@ -22,6 +22,11 @@ async function post(path, body) {
   }
 }
 
+function speak(text) {
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+}
+
 export default function VoterPortal() {
   const [terminalProvince, setTerminalProvince] = useState(PROVINCES[0]);
   const [step, setStep] = useState('id');
@@ -88,6 +93,14 @@ export default function VoterPortal() {
         <div className="card">
           <h2>Voting in {voterProvince}</h2>
           <p>You are registered in {voterProvince}. Choose one party.</p>
+          <button
+  onClick={() =>
+    speak(`You are voting in ${voterProvince}. The parties are Red, Blue, Gold and Green.`)
+  }
+>
+  Read aloud
+</button>
+
           <div className="parties">
             {PARTIES.map((p) => (
               <button
